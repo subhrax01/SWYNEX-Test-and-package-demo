@@ -1,31 +1,78 @@
-# SWYNEX - Test and Package Demo (Task 04)
+# SWYNEX — Test & Package Demo
 
-Final tested and packaged demo of the simulated **Field Service Booking** app built with **Flutter & Dart** (`Material 3`) for the SWYNEX Technologies App Development Internship (Curriculum V2 / Task 04).
+A Flutter/Dart **Field Service Booking** demo package prepared for **SWYNEX Technologies — App Development Internship, Task 04**.
 
-## 1. End-to-End Project Summary (Tasks 01–04)
-- **Task 01 (Map Booking Flow):** Mapped booking lifecycle (`pending` → `open` → `closed` / `cancelled`) and field definitions.
-- **Task 02 (Build Screens):** Built interactive List, Detail, New Booking, and Confirmation screens using all 24 synthetic records from `practice-data.csv`.
-- **Task 03 (Implement Booking State):** Added centralized `BookingStateStore`, JSON state inspection/reset (`mock-input.json` format), and occupied-slot conflict detection.
-- **Task 04 (Test & Package Demo):** Executed end-to-end validation (T01–T04), captured demo evidence (screen recording & screenshots), and packaged all deliverables into this repository.
+This repository brings together sample booking data, a field reference, JSON input, a validation template, and a screen-recording demonstration.
 
-## 2. How to Run the Demo
-1. Open your Flutter project in Android Studio.
-2. Replace `lib/main.dart` with the `main.dart` file from this repository.
-3. Run on an Android Emulator (`Pixel 10a`) or physical device using `flutter run`.
-4. To build a shareable APK package: `flutter build apk --release`.
+## Project overview
 
-## 3. Validation Results
-See `validation-results.csv` for full test details covering normal booking flow (T01), missing input guard (T02), occupied slot rejection (T03), and terminal-state/JSON persistence verification (T04).
+| Task | Focus |
+|---|---|
+| Task 01 | Map the booking flow and define booking fields |
+| Task 02 | Build the booking screens and user flow |
+| Task 03 | Manage booking state, inspect JSON data, and detect occupied-slot conflicts |
+| Task 04 | Test the workflow and package demo evidence |
 
-## 4. Assumptions & Limitations
-- Uses only supplied synthetic practice data (`practice-data.csv`, 24 records).
-- State is managed in-memory for demo portability with zero third-party package dependencies; resets on app restart or via **Reset Data**.
+## Booking data fields
 
-## 5. Package Contents
-- `main.dart` — Final tested Flutter source code
-- `practice-data.csv` — Original supplied dataset (24 records)
-- `data-dictionary.csv` — Field definitions
-- `mock-input.json` — Supplied JSON input reference
-- `validation-results.csv` — Completed validation log (T01–T04)
-- Demo screenshots (`Screenshot 2026-12-28 192520.png`, `Screenshot 2026-12-28 192552.png`)
-- `README.md` — Packaging guide, setup, assumptions, and limitations
+- **booking_id** — synthetic booking identifier
+- **service** — Installation, Repair, or Consultation
+- **slot** — booking time slot
+- **status** — booking state, such as pending, open, or closed
+- **technician** — assigned demo technician
+
+## Repository contents
+
+| File | Purpose |
+|---|---|
+| `practice-data (1).csv` | 24 synthetic booking records |
+| `data-dictionary (1).csv` | Field names, examples, and meanings |
+| `mock-input (1).json` | JSON representation of the sample booking records |
+| `validation-template (1).csv` | Template for recording test cases and observed results |
+| `Screen Recording 2026-12-28 204423.mp4` | Screen-recording demo evidence |
+| `pubspec.yaml` | Flutter package configuration |
+| `analysis_options.yaml` | Dart/Flutter static-analysis rules |
+
+## Data and validation
+
+The CSV dataset contains **24 synthetic records**. The JSON file provides the corresponding structured sample input.
+
+The validation template currently includes these test categories:
+- **T01:** Normal input
+- **T02:** Missing or empty input
+- **T03:** Constraint violation
+
+Fill in the observed result, pass/fail status, and evidence fields after running each test. The template is not completed test evidence.
+
+## Running the Flutter app
+
+The current repository snapshot does **not** include the Flutter application source file (such as `lib/main.dart`) or a complete platform project structure. Therefore, this repository alone is not currently a standalone runnable Flutter app.
+
+If you have the app source in your local project, open that project in Android Studio or VS Code and run:
+
+```bash
+flutter pub get
+flutter analyze
+flutter run
+```
+
+To create a release APK from the complete Flutter project:
+
+```bash
+flutter build apk --release
+```
+
+## Notes
+
+- All booking records are fictional practice data.
+- The CSV and JSON files are sample/reference inputs, not a live booking database.
+- The screen recording is provided as demonstration evidence.
+- Add the application source and completed validation evidence if this repository is intended to be a fully reproducible final package.
+
+## Internship context
+
+Prepared as part of the **SWYNEX Technologies App Development Internship — Task 04: Test and Package Demo**.
+
+---
+
+**Learning by building. Testing with care. Packaging with clarity.**
